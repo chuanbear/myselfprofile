@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lin · AI Product Manager — Games · AI · Finance</title>
+<meta name="description" content="互联网大厂 AI 产品经理。把游戏体验、AI 能力、金融判断力揉在一起的人。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #f7f1e3;
+    --bg-soft:   #f1e8d3;
+    --card:      #fffbf2;
+    --ink:       #1f1a14;
+    --ink-soft:  #5b4a36;
+    --muted:     #8a7558;
+    --line:      #e6d8b8;
+    --line-soft: #efe2c4;
+    --primary:   #c9a96e;   /* 卡其 */
+    --primary-d: #a7884a;
+    --accent:    #f5b800;   /* 亮黄 */
+    --accent-s:  #ffd84d;
+    --ai:        #7c5e3c;   /* AI 感辅色 */
+    --shadow:    0 2px 8px rgba(31,26,20,.05);
+    --shadow-md: 0 8px 28px -8px rgba(31,26,20,.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body {
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--accent); color: var(--ink); }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .serif { font-family: 'DM Serif Display', serif; font-weight: 400; letter-spacing: -.005em; }
+  .mono  { font-family: 'JetBrains Mono', monospace; }
+
+  /* ---------- NAV ---------- */
+  nav.top {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(247,241,227,.82);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  nav.top .row { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; }
+  .logo-mark {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    position: relative; overflow: hidden;
+  }
+  .logo-mark::after {
+    content: ""; position: absolute; inset: 4px;
+    background: var(--bg); border-radius: 5px;
+  }
+  .logo-mark::before {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 6px; height: 6px; background: var(--ink);
+    border-radius: 50%; transform: translate(-50%,-50%);
+    box-shadow: 0 -10px 0 var(--ink), 10px 0 0 var(--ink), 0 10px 0 var(--ink), -10px 0 0 var(--ink);
+    z-index: 2;
+  }
+  nav.top ul { display: flex; gap: 30px; list-style: none; font-size: 14.5px; color: var(--ink-soft); }
+  nav.top ul a { transition: color .2s; }
+  nav.top ul a:hover { color: var(--primary-d); }
+  .nav-cta {
+    padding: 8px 16px; border-radius: 999px;
+    background: var(--ink); color: var(--bg);
+    font-size: 13.5px; font-weight: 500;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+  @media (max-width: 720px) {
+    nav.top ul { display: none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; padding: 90px 0 110px; overflow: hidden; }
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none; opacity: .35;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, black 30%, transparent 75%);
+  }
+  .hero-orb {
+    position: absolute; width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--accent) 0%, transparent 60%);
+    opacity: .22; top: -40px; right: -60px; filter: blur(40px);
+  }
+  .hero-orb2 {
+    position: absolute; width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle at 70% 70%, var(--primary) 0%, transparent 60%);
+    opacity: .25; bottom: 60px; left: -40px; filter: blur(40px);
+  }
+
+  .hero-inner { position: relative; display: grid; grid-template-columns: 1.2fr .9fr; gap: 60px; align-items: center; }
+  @media (max-width: 880px) { .hero-inner { grid-template-columns: 1fr; gap: 40px; } }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line);
+    font-size: 13px; color: var(--ink-soft); font-weight: 500;
+  }
+  .tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(245,184,0,.2); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 6.4vw, 76px);
+    line-height: 1.02;
+    margin: 22px 0 18px;
+    letter-spacing: -.015em;
+  }
+  .hero h1 em { font-style: italic; color: var(--primary-d); }
+  .hero h1 .underline {
+    display: inline-block; position: relative;
+  }
+  .hero h1 .underline::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 10px;
+    background: var(--accent); opacity: .55; z-index: -1;
+    transform: skewX(-8deg);
+  }
+
+  .hero .lede {
+    font-size: 18px; color: var(--ink-soft); max-width: 520px; margin-bottom: 32px;
+  }
+  .hero .lede b { color: var(--ink); font-weight: 600; }
+
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 22px; border-radius: 12px;
+    font-size: 15px; font-weight: 500;
+    transition: transform .2s, box-shadow .2s, background .2s;
+    border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--ink); color: var(--bg); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .btn-ghost { background: var(--card); color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--primary); transform: translateY(-2px); }
+
+  .meta-strip {
+    display: flex; gap: 28px; margin-top: 44px; padding-top: 28px;
+    border-top: 1px dashed var(--line); flex-wrap: wrap;
+  }
+  .meta-strip .item .n { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--ink); }
+  .meta-strip .item .l { font-size: 12.5px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+
+  /* hero portrait / ai card */
+  .hero-card {
+    position: relative; aspect-ratio: 4/5;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 24px; overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .hero-card .photo {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 50% 35%, var(--primary) 0%, var(--primary-d) 35%, var(--ai) 70%, #2a1f10 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,251,242,.85);
+  }
+  .hero-card .photo svg { width: 100%; height: 100%; }
+
+  .hero-card .floating {
+    position: absolute; padding: 12px 16px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; box-shadow: var(--shadow);
+    font-size: 13px; display: flex; align-items: center; gap: 10px;
+  }
+  .hero-card .floating .ico { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .hero-card .floating .ico.y { background: var(--accent); color: var(--ink); }
+  .hero-card .floating .ico.k { background: var(--primary); color: var(--ink); }
+  .hero-card .floating .ico.a { background: var(--ai); color: var(--bg); }
+  .hero-card .floating small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .hero-card .f1 { top: 30px; left: -22px; animation: float1 6s ease-in-out infinite; }
+  .hero-card .f2 { bottom: 80px; right: -28px; animation: float2 7s ease-in-out infinite; }
+  .hero-card .f3 { bottom: 24px; left: 20px; animation: float1 8s ease-in-out infinite reverse; }
+  @keyframes float1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  @keyframes float2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+  @media (max-width: 880px) {
+    .hero-card .f1 { left: 10px; } .hero-card .f2 { right: 10px; }
+  }
+
+  /* ---------- SECTION ---------- */
+  section { padding: 90px 0; position: relative; }
+  .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 56px; flex-wrap: wrap; }
+  .sec-head .left { max-width: 640px; }
+  .sec-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--primary-d); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+  .sec-title { font-family: 'DM Serif Display', serif; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.1; letter-spacing: -.01em; }
+  .sec-title em { font-style: italic; color: var(--primary-d); }
+  .sec-sub { color: var(--ink-soft); font-size: 16.5px; margin-top: 14px; max-width: 540px; }
+
+  /* ---------- ABOUT / 维度 ---------- */
+  .dim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 880px) { .dim-grid { grid-template-columns: 1fr; } }
+  .dim {
+    position: relative; padding: 28px 26px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 20px; transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .dim:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+  .dim .ic {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .dim:nth-child(1) .ic { background: var(--accent); color: var(--ink); }
+  .dim:nth-child(2) .ic { background: var(--primary); color: var(--ink); }
+  .dim:nth-child(3) .ic { background: var(--ai); color: var(--bg); }
+  .dim h3 { font-size: 19px; font-weight: 600; margin-bottom: 8px; letter-spacing: -.01em; }
+  .dim p { color: var(--ink-soft); font-size: 14.5px; line-height: 1.6; }
+  .dim .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .dim .chips span {
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+    padding: 3px 8px; border-radius: 6px;
+    background: var(--bg-soft); color: var(--ink-soft);
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline { list-style: none; position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px;
+    width: 2px; background: linear-gradient(180deg, var(--accent) 0%, var(--primary) 50%, var(--line) 100%);
+    border-radius: 2px;
+  }
+  .tl-item { position: relative; padding-bottom: 36px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -28px; top: 8px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg); border: 3px solid var(--primary);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .tl-item.now::before { background: var(--accent); border-color: var(--accent); }
+  .tl-meta { display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+  .tl-meta .y { font-family: 'JetBrains Mono', monospace; color: var(--primary-d); font-weight: 500; }
+  .tl-meta .sep { color: var(--line); }
+  .tl-item h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+  .tl-item .role { color: var(--ink-soft); font-size: 14.5px; margin-top: 2px; }
+  .tl-item ul { margin-top: 12px; padding-left: 0; list-style: none; }
+  .tl-item ul li {
+    position: relative; padding-left: 18px;
+    font-size: 14.5px; color: var(--ink-soft); margin-bottom: 6px;
+  }
+  .tl-item ul li::before {
+    content: ""; position: absolute; left: 0; top: 9px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .tl-item .impact { display: inline-block; margin-top: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(245,184,0,.18); color: var(--primary-d); font-size: 12.5px; font-weight: 500; }
+
+  /* ---------- WORKS ---------- */
+  .works { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; }
+  @media (max-width: 880px) { .works { grid-template-columns: 1fr; } }
+  .work {
+    position: relative; overflow: hidden;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 20px; transition: transform .2s, box-shadow .2s, border-color .2s;
+    display: flex; flex-direction: column;
+  }
+  .work:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--primary); }
+  .work .cover { aspect-ratio: 16/9; position: relative; overflow: hidden; }
+  .work .cover .label { position: absolute; left: 16px; bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--bg); background: rgba(31,26,20,.7); padding: 4px 10px; border-radius: 6px; backdrop-filter: blur(4px); }
+  .work .body { padding: 24px 24px 26px; }
+  .work .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .work .tag-row span { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; padding: 3px 8px; border-radius: 6px; background: var(--bg-soft); color: var(--ink-soft); }
+  .work h3 { font-size: 19px; font-weight: 600; margin-bottom: 6px; letter-spacing: -.01em; }
+  .work .desc { color: var(--ink-soft); font-size: 14.5px; }
+  .work .stats { display: flex; gap: 22px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .work .stats .item .n { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--ink); }
+  .work .stats .item .l { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+  .work.c1 .cover { background: linear-gradient(135deg, #2a1f10 0%, var(--ai) 60%, var(--primary) 100%); }
+  .work.c2 .cover { background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); }
+  .work.c3 .cover { background: linear-gradient(135deg, #f5d76e 0%, var(--accent) 60%, #ff9a3c 100%); }
+  .work.c4 .cover { background: linear-gradient(135deg, var(--bg-soft) 0%, var(--primary) 100%); }
+  .work .cover svg.pattern { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .4; }
+
+  /* ---------- CAPABILITIES ---------- */
+  .cap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 880px) { .cap-grid { grid-template-columns: 1fr; } }
+  .cap-list .cap { margin-bottom: 18px; }
+  .cap-list .cap .row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .cap-list .cap .row h4 { font-size: 15px; font-weight: 600; }
+  .cap-list .cap .row .v { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--primary-d); }
+  .cap-list .cap .bar { height: 6px; background: var(--line-soft); border-radius: 3px; overflow: hidden; }
+  .cap-list .cap .bar .fill { height: 100%; background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%); border-radius: 3px; }
+
+  .cap-side .quote {
+    padding: 28px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 20px; position: relative;
+  }
+  .cap-side .quote::before {
+    content: "“"; position: absolute; left: 18px; top: -10px;
+    font-family: 'DM Serif Display', serif; font-size: 80px; color: var(--primary); line-height: 1;
+  }
+  .cap-side .quote p {
+    font-family: 'DM Serif Display', serif; font-style: italic;
+    font-size: 19px; line-height: 1.5; color: var(--ink); padding-top: 16px;
+  }
+  .cap-side .quote cite { display: block; margin-top: 14px; font-size: 13px; color: var(--muted); font-style: normal; }
+  .cap-side .tagcloud { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .cap-side .tagcloud span { font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 4px 10px; border-radius: 6px; background: var(--card); border: 1px solid var(--line); color: var(--ink-soft); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-card {
+    background: var(--ink); color: var(--bg);
+    border-radius: 28px; padding: 60px 48px; position: relative; overflow: hidden;
+  }
+  .contact-card::before {
+    content: ""; position: absolute; right: -80px; top: -80px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 60%);
+    opacity: .25;
+  }
+  .contact-card h2 { font-family: 'DM Serif Display', serif; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.1; max-width: 600px; }
+  .contact-card h2 em { font-style: italic; color: var(--accent-s); }
+  .contact-card p { color: rgba(255,251,242,.75); max-width: 540px; margin: 18px 0 32px; font-size: 16px; }
+  .contact-card .links { display: flex; flex-wrap: wrap; gap: 10px; position: relative; }
+  .contact-card .links a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 18px; border-radius: 12px;
+    background: rgba(255,251,242,.08); color: var(--bg);
+    font-size: 14.5px; border: 1px solid rgba(255,251,242,.12);
+    transition: background .2s, transform .2s;
+  }
+  .contact-card .links a:hover { background: rgba(255,251,242,.16); transform: translateY(-2px); }
+  .contact-card .links a.cta { background: var(--accent); color: var(--ink); border-color: var(--accent); font-weight: 500; }
+  .contact-card .links a.cta:hover { background: var(--accent-s); }
+
+  footer { padding: 50px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+  footer .row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a:hover { color: var(--primary-d); }
+
+  /* ---------- AI grid overlay on hero photo ---------- */
+  .ai-veil {
+    position: absolute; inset: 0; mix-blend-mode: screen; opacity: .65;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(245,184,0,.25) 0%, transparent 30%),
+      radial-gradient(circle at 80% 70%, rgba(124,94,60,.35) 0%, transparent 30%);
+  }
+  .ai-nodes { position: absolute; inset: 0; }
+  .ai-nodes circle { fill: var(--accent-s); }
+  .ai-nodes line { stroke: rgba(245,184,0,.5); stroke-width: 1; }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="top">
+  <div class="container row">
+    <a href="#" class="logo">
+      <span class="logo-mark"></span>
+      <span>Lin.<span style="color:var(--muted);font-weight:400">/portfolio</span></span>
+    </a>
+    <ul>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#work">作品</a></li>
+      <li><a href="#journey">经历</a></li>
+      <li><a href="#cap">能力</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">聊聊 →</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+
+  <div class="container hero-inner">
+    <div>
+      <span class="tag"><span class="dot"></span> 现居上海 · 正在看新的机会</span>
+      <h1>
+        把<em>游戏体验</em>、<em>AI 能力</em>、<br/>
+        <em>金融判断</em>揉在一起的<br/>
+        <span class="underline">产品经理</span>。
+      </h1>
+      <p class="lede">
+        在<b>互联网大厂</b>做过游戏，也在<b>AI 产品线</b>从 0 到 1 推过项目，
+        还顺手搞过一阵<b>金融业务</b>。我比较相信：好玩的产品 = 严谨的工程 + 一点小聪明。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">看作品集 →</a>
+        <a class="btn btn-ghost" href="#contact">发邮件</a>
+      </div>
+
+      <div class="meta-strip">
+        <div class="item"><div class="n">6+</div><div class="l">YEARS IN PRODUCT</div></div>
+        <div class="item"><div class="n">12</div><div class="l">SHIPPED PROJECTS</div></div>
+        <div class="item"><div class="n">3</div><div class="l">DOMAINS · GAME / AI / FIN</div></div>
+        <div class="item"><div class="n">∞</div><div class="l">CURIOSITY</div></div>
+      </div>
+    </div>
+
+    <!-- hero portrait + AI nodes -->
+    <div class="hero-card">
+      <div class="photo">
+        <!-- 抽象 AI 头像占位：用网格+节点代替真人照 -->
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e8c98a"/>
+              <stop offset="100%" stop-color="#a7884a"/>
+            </linearGradient>
+            <radialGradient id="halo" cx="50%" cy="40%" r="50%">
+              <stop offset="0%" stop-color="#f5b800" stop-opacity=".4"/>
+              <stop offset="100%" stop-color="#f5b800" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="160" fill="url(#halo)"/>
+          <!-- head silhouette -->
+          <ellipse cx="200" cy="240" rx="92" ry="118" fill="url(#skin)"/>
+          <!-- shoulders -->
+          <path d="M60,500 Q60,360 200,360 Q340,360 340,500 Z" fill="#3a2a18"/>
+          <!-- abstract ai grid overlay on face -->
+          <g opacity=".22" stroke="#f5b800" stroke-width="1" fill="none">
+            <line x1="108" y1="180" x2="292" y2="180"/>
+            <line x1="108" y1="220" x2="292" y2="220"/>
+            <line x1="108" y1="260" x2="292" y2="260"/>
+            <line x1="108" y1="300" x2="292" y2="300"/>
+            <line x1="140" y1="140" x2="140" y2="340"/>
+            <line x1="180" y1="140" x2="180" y2="340"/>
+            <line x1="220" y1="140" x2="220" y2="340"/>
+            <line x1="260" y1="140" x2="260" y2="340"/>
+          </g>
+          <!-- eyes (abstract) -->
+          <circle cx="170" cy="225" r="5" fill="#1f1a14"/>
+          <circle cx="230" cy="225" r="5" fill="#1f1a14"/>
+          <!-- smile -->
+          <path d="M175,275 Q200,290 225,275" stroke="#1f1a14" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="ai-veil"></div>
+      </div>
+
+      <!-- floating chips -->
+      <div class="floating f1">
+        <div class="ico y">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <div>
+          <div><b>AI Copilot</b></div>
+          <small>DAU 12w → 38w</small>
+        </div>
+      </div>
+
+      <div class="floating f2">
+        <div class="ico k">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M12 10v4M17 10v4"/></svg>
+        </div>
+        <div>
+          <div><b>Game LiveOps</b></div>
+          <small>留存 +18%</small>
+        </div>
+      </div>
+
+      <div class="floating f3">
+        <div class="ico a">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
+        </div>
+        <div>
+          <div><b>FinRisk 模型</b></div>
+          <small>误判 -32%</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== ABOUT (三维度) ===== -->
+<section id="about">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left">
+        <div class="sec-eyebrow">// 01 · ABOUT</div>
+        <h2 class="sec-title">不给自己贴标签，<em>但大概长这样</em></h2>
+        <p class="sec-sub">三条线交织出来的人。可以聊 Prompt Engineering，也可以聊一个数值表怎么影响留存曲线。</p>
+      </div>
+    </div>
+
+    <div class="dim-grid">
+      <div class="dim">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+        <h3>游戏 / 体验设计</h3>
+        <p>从 0 到 1 搭过休闲游戏的关卡 / 数值 / 商业化闭环。比起功能，更在意玩家在第 3 分钟的微表情。</p>
+        <div class="chips"><span>关卡设计</span><span>数值表</span><span>LiveOps</span><span>ABTest</span></div>
+      </div>
+
+      <div class="dim">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.39 6.95H22l-6.19 4.5L18.2 22 12 17.5 5.8 22l2.39-8.55L2 8.95h7.61z"/></svg>
+        </div>
+        <h3>AI 产品</h3>
+        <p>在 LLM / 多模态 / Agent 方向都推过项目。能用 prompt 解决的事，绝不多加一个按钮；不能解决的，恰好是我的工作。</p>
+        <div class="chips"><span>LLM</span><span>Agent</span><span>RAG</span><span>Eval</span></div>
+      </div>
+
+      <div class="dim">
+        <div class="ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>
+        </div>
+        <h3>金融 / 业务判断</h3>
+        <p>搞过风控策略、看过二级、做过合规项目。习惯在 0 和 1 之间找第三条路，也习惯让数字先说话。</p>
+        <div class="chips"><span>风控</span><span>策略</span><span>ROI</span><span>合规</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORKS ===== -->
+<section id="work" style="padding-top:40px;">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left">
+        <div class="sec-eyebrow">// 02 · WORKS</div>
+        <h2 class="sec-title">做过的、还<em>算有意思</em>的事</h2>
+        <p class="sec-sub">挑了 4 个我最愿意讲的项目。点击卡片查看详情（可替换为外链 / GitHub / 文档）。</p>
+      </div>
+      <a class="btn btn-ghost" href="#contact">要完整版作品集？</a>
+    </div>
+
+    <div class="works">
+      <div class="work c1">
+        <div class="cover">
+          <svg class="pattern" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <g fill="none" stroke="#f5b800" stroke-width="1" opacity=".6">
+              <circle cx="100" cy="80"  r="3"/><circle cx="200" cy="120" r="3"/><circle cx="300" cy="60"  r="3"/>
+              <circle cx="160" cy="170" r="3"/><circle cx="340" cy="180" r="3"/>
+              <line x1="100" y1="80"  x2="200" y2="120"/>
+              <line x1="200" y1="120" x2="300" y2="60"/>
+              <line x1="200" y1="120" x2="160" y2="170"/>
+              <line x1="200" y1="120" x2="340" y2="180"/>
+            </g>
+          </svg>
+          <span class="label">case / 2024 · AI</span>
+        </div>
+        <div class="body">
+          <div class="tag-row"><span>AI Copilot</span><span>ToB</span><span>Agent</span></div>
+          <h3>面向运营团队的 AI Copilot</h3>
+          <p class="desc">把 5 个内部系统的操作串成一个对话式 Agent，从「查数据 → 改配置 → 发通知」一条龙。</p>
+          <div class="stats">
+            <div class="item"><div class="n">3.2x</div><div class="l">效率提升</div></div>
+            <div class="item"><div class="n">12w+</div><div class="l">DAU</div></div>
+            <div class="item"><div class="n">-68%</div><div class="l">客服工单</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="work c2">
+        <div class="cover">
+          <svg class="pattern" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <g fill="#fff" opacity=".4">
+              <rect x="40"  y="60"  width="50" height="100" rx="4"/>
+              <rect x="110" y="40"  width="50" height="120" rx="4"/>
+              <rect x="180" y="80"  width="50" height="80"  rx="4"/>
+              <rect x="250" y="30"  width="50" height="130" rx="4"/>
+              <rect x="320" y="60"  width="50" height="100" rx="4"/>
+            </g>
+          </svg>
+          <span class="label">case / 2023 · GAME</span>
+        </div>
+        <div class="body">
+          <div class="tag-row"><span>休闲游戏</span><span>LiveOps</span></div>
+          <h3>合成类游戏留存改版</h3>
+          <p class="desc">重做前 7 天的关卡难度曲线与商业化节奏，7 日留存从 22% → 40%。</p>
+        </div>
+      </div>
+
+      <div class="work c3">
+        <div class="cover">
+          <svg class="pattern" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <g fill="none" stroke="#1f1a14" stroke-width="1.5" opacity=".4">
+              <path d="M0 180 Q 100 140 200 160 T 400 130"/>
+              <path d="M0 200 Q 100 170 200 185 T 400 160"/>
+            </g>
+            <g fill="#1f1a14" opacity=".3">
+              <circle cx="60"  cy="180" r="3"/>
+              <circle cx="140" cy="155" r="3"/>
+              <circle cx="220" cy="160" r="3"/>
+              <circle cx="300" cy="145" r="3"/>
+              <circle cx="360" cy="135" r="3"/>
+            </g>
+          </svg>
+          <span class="label">case / 2024 · FIN</span>
+        </div>
+        <div class="body">
+          <div class="tag-row"><span>金融</span><span>风控</span><span>ML</span></div>
+          <h3>小微贷款风控策略 2.0</h3>
+          <p class="desc">联合算法团队上线新评分模型 + 规则引擎，误判率下降 32%，通过率提升 11%。</p>
+        </div>
+      </div>
+
+      <div class="work c4">
+        <div class="cover">
+          <svg class="pattern" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+            <g fill="none" stroke="#1f1a14" stroke-width="1.2" opacity=".35">
+              <path d="M50 180 L 100 140 L 150 150 L 200 100 L 250 110 L 300 70 L 350 80"/>
+            </g>
+            <g fill="#1f1a14" opacity=".45">
+              <circle cx="100" cy="140" r="4"/>
+              <circle cx="200" cy="100" r="4"/>
+              <circle cx="300" cy="70"  r="4"/>
+            </g>
+          </svg>
+          <span class="label">case / 2025 · AI</span>
+        </div>
+        <div class="body">
+          <div class="tag-row"><span>多模态</span><span>内部工具</span></div>
+          <h3>设计稿 → 需求文档的自动生成器</h3>
+          <p class="desc">内部提效工具：上传设计稿自动产出 PRD 草稿，被产品团队 60% 的人日活使用。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== JOURNEY / 时间线 ===== -->
+<section id="journey">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left">
+        <div class="sec-eyebrow">// 03 · JOURNEY</div>
+        <h2 class="sec-title">走过的路，<em>还算稳</em></h2>
+        <p class="sec-sub">从游戏到 AI 到金融，看起来跨得有点大，其实底层是同一种能力：把模糊的需求变成可上线的东西。</p>
+      </div>
+    </div>
+
+    <ol class="timeline">
+      <li class="tl-item now">
+        <div class="tl-meta">
+          <span class="y">2025 — Now</span>
+          <span class="sep">·</span>
+          <span>上海</span>
+          <span class="sep">·</span>
+          <span>AI 产品负责人</span>
+        </div>
+        <h3>某互联网大厂 · AI 产品线</h3>
+        <p class="role">负责面向 B 端的 AI Agent / Copilot 产品，从战略到落地一杆子到底。</p>
+        <ul>
+          <li>主导 0 → 1 搭建内部 Copilot 平台，半年内被 4 条业务线接入</li>
+          <li>建立产品侧的 eval 体系，把「模型好不好」翻译成「业务指标涨没涨」</li>
+        </ul>
+        <span class="impact">业务效率 +3.2x · 节省人力约 38 FTE</span>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-meta">
+          <span class="y">2022 — 2025</span>
+          <span class="sep">·</span>
+          <span>上海 / 北京</span>
+          <span class="sep">·</span>
+          <span>游戏 + 金融交叉</span>
+        </div>
+        <h3>某互联网大厂 · 游戏 + 金融业务</h3>
+        <p class="role">休闲游戏产品经理，同时参与金融业务的策略产品化项目。</p>
+        <ul>
+          <li>主导一款合成类休闲游戏的留存改版，7 日留存 +18pp</li>
+          <li>联合算法团队升级小微风控策略，通过率 +11%，误判 -32%</li>
+        </ul>
+        <span class="impact">年化收入贡献 ≈ ¥1.2 亿</span>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-meta">
+          <span class="y">2019 — 2022</span>
+          <span class="sep">·</span>
+          <span>北京</span>
+          <span class="sep">·</span>
+          <span>游戏策划 → 产品</span>
+        </div>
+        <h3>某游戏公司 · 数值 / 关卡策划</h3>
+        <p class="role">从系统策划起步，做过数值表、关卡设计、商业化系统。第 3 年转岗产品。</p>
+        <ul>
+          <li>参与 2 款月流水千万级产品，主导其中 1 款的版本节奏</li>
+          <li>建立 ABTest 流程，把拍脑袋决策比例从 ~70% 降到 ~20%</li>
+        </ul>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-meta">
+          <span class="y">2015 — 2019</span>
+          <span class="sep">·</span>
+          <span>北京</span>
+          <span class="sep">·</span>
+          <span>本科</span>
+        </div>
+        <h3>某 985 · 信息管理 / 金融双学位</h3>
+        <p class="role">一边写代码一边看财报。毕业设计做的是「用 NLP 抓上市公司公告情绪」。</p>
+        <ul>
+          <li>校招拿到 4 个大厂 offer，最后选了一个游戏公司</li>
+          <li>学生时代做的两个 side project 至今还跑着</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== CAPABILITIES ===== -->
+<section id="cap" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="sec-head">
+      <div class="left">
+        <div class="sec-eyebrow">// 04 · CAPABILITIES</div>
+        <h2 class="sec-title">技术 + 产品 + 业务，<em>三件套都还在练</em></h2>
+        <p class="sec-sub">能力会随项目迁移。下面是过去 12 个月里，团队反馈里出现最多的几项。</p>
+      </div>
+    </div>
+
+    <div class="cap-grid">
+      <div class="cap-list">
+        <div class="cap">
+          <div class="row"><h4>产品策略 / 路线图</h4><span class="v">95%</span></div>
+          <div class="bar"><div class="fill" style="width:95%"></div></div>
+        </div>
+        <div class="cap">
+          <div class="row"><h4>AI / LLM 产品化</h4><span class="v">90%</span></div>
+          <div class="bar"><div class="fill" style="width:90%"></div></div>
+        </div>
+        <div class="cap">
+          <div class="row"><h4>数据 / 指标体系</h4><span class="v">88%</span></div>
+          <div class="bar"><div class="fill" style="width:88%"></div></div>
+        </div>
+        <div class="cap">
+          <div class="row"><h4>游戏数值 / 关卡</h4><span class="v">82%</span></div>
+          <div class="bar"><div class="fill" style="width:82%"></div></div>
+        </div>
+        <div class="cap">
+          <div class="row"><h4>金融 / 风控业务</h4><span class="v">75%</span></div>
+          <div class="bar"><div class="fill" style="width:75%"></div></div>
+        </div>
+        <div class="cap">
+          <div class="row"><h4>工程协作 (Python / SQL)</h4><span class="v">70%</span></div>
+          <div class="bar"><div class="fill" style="width:70%"></div></div>
+        </div>
+      </div>
+
+      <div class="cap-side">
+        <div class="quote">
+          <p>他最厉害的地方是：把 PM、算法、业务三方拉到一个会议室里，30 分钟能聊清楚「下个迭代做什么」。</p>
+          <cite>— 前算法 leader / 现某 startup CTO</cite>
+        </div>
+        <div class="tagcloud">
+          <span>PRD</span><span>Roadmap</span><span>OKR</span><span>SQL</span><span>Python</span>
+          <span>Figma</span><span>LangChain</span><span>Notion</span><span>Tableau</span><span>Mixpanel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-card">
+      <h2>有新项目想聊？<em>我一般 24 小时内回。</em></h2>
+      <p>AI 产品 / Agent / 游戏化 / 金融科技相关的合作、面试、内推都欢迎。也可以就是来喝杯咖啡，聊聊最近在看什么。</p>
+      <div class="links">
+        <a class="cta" href="mailto:hi@example.com">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7L22 7"/></svg>
+          hi@example.com
+        </a>
+        <a href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12c0 5.3 3.4 9.8 8.2 11.4.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.4 3.6 1 .1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.3-.1-.3-.6-1.6.1-3.3 0 0 1-.3 3.3 1.3 1-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.2 3 .1 3.3.8.9 1.3 2 1.3 3.3 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6C20.6 21.8 24 17.3 24 12c0-6.6-5.4-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+          LinkedIn
+        </a>
+        <a href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+          知乎 / 即刻
+        </a>
+        <a href="#">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.4 8.4 0 013.8-.9h.5a8.5 8.5 0 018 8z"/></svg>
+          微信
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container row">
+    <div>© 2025 Lin. 用 <span class="mono" style="color:var(--primary-d)">HTML + CSS + 一杯咖啡</span> 搭的。</div>
+    <div style="display:flex;gap:18px;">
+      <a href="#">源码</a>
+      <a href="#">RSS</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 微交互：滚动出现
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('section, .work, .dim, .tl-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .7s ease, transform .7s ease';
+    io.observe(el);
+  });
+  // 进度条按能力数值补间 (首次渲染时再触发一次)
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.cap .fill').forEach(f => {
+      const w = f.style.width;
+      f.style.width = '0';
+      requestAnimationFrame(() => requestAnimationFrame(() => { f.style.width = w; f.style.transition = 'width 1.2s cubic-bezier(.2,.8,.2,1)'; }));
+    });
+  });
+</script>
+
+</body>
+</html>
